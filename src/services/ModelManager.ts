@@ -4,7 +4,7 @@
  */
 
 import axios from 'axios';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import APP_CONFIG from '../config/AppConfig';
 
 export interface ModelMetadata {

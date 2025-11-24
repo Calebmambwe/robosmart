@@ -1,7 +1,7 @@
 // Video Processing Service
 // Handles frame extraction, preprocessing, and optimization
 
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import { manipulateAsync, SaveFormat, FlipType } from 'expo-image-manipulator';
 import { ProcessedFrame, VideoMetadata } from '../types';
 import { FRAME_SIZES, BATCH_SIZES } from '../utils/constants';

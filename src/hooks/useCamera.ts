@@ -50,20 +50,27 @@ export const useCamera = () => {
           const newDuration = prev + 1;
           // Auto-stop at max duration
           if (newDuration >= APP_CONFIG.VIDEO.MAX_RECORDING_DURATION) {
-            stopRecording();
+            if (cameraRef.current) {
+              cameraRef.current.stopRecording();
+            }
           }
           return newDuration;
         });
       }, 1000);
 
-      // Start recording with maximum duration
+      // Start recording - returns immediately, will await result on stopRecording
       const video = await cameraRef.current.recordAsync({
         maxDuration: APP_CONFIG.VIDEO.MAX_RECORDING_DURATION,
         maxFileSize: APP_CONFIG.ROBOFLOW.MAX_UPLOAD_SIZE_MB * 1024 * 1024,
       });
 
-      if (video) {
+      if (video && video.uri) {
         console.log('✅ Recording completed:', video.uri);
+        setIsRecording(false);
+        if (recordingTimerRef.current) {
+          clearInterval(recordingTimerRef.current);
+          recordingTimerRef.current = null;
+        }
         return video.uri;
       }
       return null;
@@ -75,7 +82,7 @@ export const useCamera = () => {
       }
       return null;
     }
-  }, [isRecording, hasPermission, recordingDuration]);
+  }, [isRecording, hasPermission]);
 
   // Stop recording video
   const stopRecording = useCallback((): void => {
@@ -86,6 +93,8 @@ export const useCamera = () => {
 
     try {
       console.log('⏹️ Stopping video recording');
+      // Stop the camera recording - this will trigger the onRecordingComplete callback
+      // in startRecording which awaits the result
       cameraRef.current.stopRecording();
       setIsRecording(false);
 

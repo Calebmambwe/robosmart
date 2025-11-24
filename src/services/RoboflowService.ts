@@ -2,7 +2,7 @@
 // Handles all interactions with Roboflow API
 
 import axios, { AxiosInstance, AxiosError } from 'axios';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import { RoboflowConfig, UploadResponse, TrainingStatus, APIResponse } from '../types';
 import { API_TIMEOUT } from '../utils/constants';
 
